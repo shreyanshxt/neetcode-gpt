@@ -22,9 +22,4 @@ class Solution:
       
         for epoch in range(num_iterations):
             initial_weights -= self.learning_rate* (2/len(X))*(np.dot(X.T,(self.get_model_prediction(X,initial_weights) - Y)))
-        # For each iteration:
-        #   1. Compute predictions with get_model_prediction(X, weights)
-        #   2. For each weight index j, compute gradient with get_derivative()
-        #   3. Update: weights[j] -= learning_rate * gradient
-        # Return np.round(final_weights, 5)
         return np.round(initial_weights,5)
