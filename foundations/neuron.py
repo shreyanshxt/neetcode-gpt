@@ -7,7 +7,10 @@ class Solution:
         z = np.dot(x,w) + b
         if activation=='sigmoid':
             activation = 1 /(1+ np.exp(-z))
-        else:
+        elif activation=='relu':
             activation = np.maximum(0,z)
+
+        else:
+             return round(z,5)
         return round(activation,5)
       
