@@ -21,13 +21,7 @@ class Solution:
     ) -> NDArray[np.float64]:
       
         for epoch in range(num_iterations):
-            y_hat= np.dot(X,initial_weights)
-            loss= np.mean((y_hat -Y)**2)
-            initial_weights -= self.learning_rate* (2/len(X))*(np.dot(X.T,(y_hat - Y)))
-            
-        print(y_hat)
-        
-
+            initial_weights -= self.learning_rate* (2/len(X))*(np.dot(X.T,(self.get_model_prediction(X,initial_weights) - Y)))
         # For each iteration:
         #   1. Compute predictions with get_model_prediction(X, weights)
         #   2. For each weight index j, compute gradient with get_derivative()
